@@ -12,14 +12,14 @@ export async function POST(request: Request) {
 
   if (typeof body.title !== "string" || body.title.trim() === "") {
     return Response.json(
-      { error: "title must be a none empty string" },
+      { error: "title must be a non-empty string" },
       { status: 400 },
     );
   }
 
   if (typeof body.description !== "string" || body.description.trim() === "") {
     return Response.json(
-      { error: "description must be a none empty string" },
+      { error: "description must be a non-empty string" },
       { status: 400 },
     );
   }
@@ -27,6 +27,20 @@ export async function POST(request: Request) {
   if (!ALLOWED_TECHS.includes(body.tech)) {
     return Response.json(
       { error: `tech must be React, Next.js or JavaScript` },
+      { status: 400 },
+    );
+  }
+
+  if (typeof body.url !== "string" && typeof body.url !== "undefined") {
+    return Response.json({ error: "url must be a string" }, { status: 400 });
+  }
+
+  if (
+    typeof body.url === "string" &&
+    body.url.startsWith("https://") !== true
+  ) {
+    return Response.json(
+      { error: "url must be a string starting with https://" },
       { status: 400 },
     );
   }
