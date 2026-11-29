@@ -11,6 +11,9 @@
 !.yarn/versions
 /kurs
 /CLAUDE.md
+# postman local files
+/.postman
+/postman
 
 # testing
 /coverage
