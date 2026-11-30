@@ -1,7 +1,7 @@
 import { getProjects } from "@/lib/projects";
 
 const ALLOWED_TECHS = ["React", "Next.js", "JavaScript"] as const;
-
+const ALLOWED_STATUSES = ["In progress", "Completed"] as const;
 export async function GET() {
   const projects = await getProjects();
   return Response.json(projects);
@@ -28,6 +28,13 @@ export async function POST(request: Request) {
     );
   }
 
+  if (body.title.length > 60) {
+    return Response.json(
+      { error: "title must be at most 60 characters" },
+      { status: 400 },
+    );
+  }
+
   if (typeof body.description !== "string" || body.description.trim() === "") {
     return Response.json(
       { error: "description must be a non-empty string" },
@@ -38,6 +45,13 @@ export async function POST(request: Request) {
   if (!ALLOWED_TECHS.includes(body.tech)) {
     return Response.json(
       { error: `tech must be React, Next.js or JavaScript` },
+      { status: 400 },
+    );
+  }
+
+  if (!ALLOWED_STATUSES.includes(body.status)) {
+    return Response.json(
+      { error: `status must be "In progress" or "Completed"` },
       { status: 400 },
     );
   }
