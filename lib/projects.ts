@@ -47,3 +47,13 @@ export async function deleteProject(id: string): Promise<boolean> {
   projects = projects.filter((p) => p.id !== id);
   return true;
 }
+
+export async function updateProjectStatus(
+  id: string,
+  status: string,
+): Promise<Project | undefined> {
+  const project = projects.find((p) => p.id === id);
+  if (!project) return undefined;
+  project.status = status;
+  return project;
+}
