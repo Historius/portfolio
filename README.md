@@ -4,7 +4,8 @@ Live: https://portfolio-serhii-stets.vercel.app
 
 ## Stack
 
-Next.js 16 (App Router), React, TypeScript, Tailwind CSS, Vercel
+Next.js 16 (App Router), React, TypeScript, Tailwind CSS, Vercel,
+Supabase
 
 ## Technical decisions
 
