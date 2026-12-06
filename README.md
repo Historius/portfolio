@@ -13,6 +13,18 @@ Next.js 16 (App Router), React, TypeScript, Tailwind CSS, Vercel
 - **robots.txt blocks AI crawlers** (GPTBot, ClaudeBot, CCBot), while search engines can still index the site.
 - **Auto-deploy on Vercel.** Every push to `main` builds and deploys the site. A broken release can be rolled back with Instant Rollback.
 
+## API
+
+Projects are stored in memory for now, so changes reset when the server restarts.
+
+| Method | Path                 | What it does                                   | Responses     |
+| ------ | -------------------- | ---------------------------------------------- | ------------- |
+| GET    | `/api/projects`      | List all projects                              | 200           |
+| POST   | `/api/projects`      | Validate a new project and echo it back        | 201, 400      |
+| GET    | `/api/projects/[id]` | Get one project                                | 200, 404      |
+| PATCH  | `/api/projects/[id]` | Change `status` ("In progress" or "Completed") | 200, 400, 404 |
+| DELETE | `/api/projects/[id]` | Delete a project                               | 204, 404      |
+
 ## Run locally
 
 npm install
